@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive floor plan</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <div class="container" style="width: 100% !important;">
+
+        <div class="ikr_rv_detail" id="ikr_rv_detail">
+            <div style="position: relative">
+                <div id="detail_img" class="ikr_detail_img">
+                    <img src="" alt="" id="map_img" />
+                </div>
+                <div class="map_details">
+                    <p id="plotId" class="map_title"></p>
+
+                    <div id="detail_des" class="detail_des"></div>
+
+                    <a id="ikr_btnTxt" class="ikr_map_tooltip_button" target="_blank" href="">
+                        Details</a>
+                </div>
+            </div>
+        </div>
+        <div class="ikr_map_tooltip" id="ikr_map_tooltip"></div>
+        <?xml version="1.0" encoding="UTF-8"?>
+        <?xml version="1.0" encoding="UTF-8"?>
+        
+        <svg  id="ikr_svg" xmlns="http://www.w3.org/2000/svg"
+            xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 2048 1364">
+            <defs>
+                <style>
+                    .cls-1 {
+                        fill: #f0ffb0;
+                        opacity: 0;
+                        stroke: #ff3075;
+                        stroke-miterlimit: 10;
+                        stroke-width: 5px;
+                    }
+                </style>
+            </defs>
+            <g id="Layer_1">
+                <image width="2048" height="1364" xlink:href="./assets/floor 2.jpg" />
+            </g>
+            <g id="Layer_2">
+                <rect id="bed_31" class="cls-1" x="479.84" y="131.36" width="195.84" height="223.92" />
+                <rect id="bed_2" class="cls-1" x="698.36" y="293.9" width="43.56" height="94.14" />
+                <rect id="flat_2" class="cls-1" x="729.68" y="493.88" width="88.92" height="32.31" />
+                <rect id="flat_2-2" class="cls-1" x="1275.26" y="462.96" width="88.92" height="32.31" />
+                <rect id="sofa_3" class="cls-1" x="711.32" y="567.41" width="102.96" height="42.03" />
+                <rect id="stor_5_6" class="cls-1" x="306.68" y="627.44" width="92.52" height="123.12" />
+                <rect id="_6_wide_balcony" class="cls-1" x="69.44" y="627.44" width="226.08" height="123.12" />
+                <rect id="kitchen_dinnning" class="cls-1" x="80.6" y="762.8" width="383.4" height="151.2" />
+                <rect id="m.bed_room" class="cls-1" x="167" y="926.24" width="185.94" height="214.56" />
+                <rect id="a_tol" class="cls-1" x="362.66" y="1000.88" width="128.22" height="139.92" />
+                <rect id="duct" class="cls-1" x="501.92" y="1000.88" width="47.04" height="139.92" />
+                <rect id="_4_wide_balcony" class="cls-1" x="689.12" y="1073.84" width="211.2" height="77.52" />
+                <rect id="sofa_2" class="cls-1" x="772.16" y="1008.56" width="102.24" height="54" />
+                <rect id="sofa" class="cls-1" x="758.84" y="227.12" width="101.88" height="38.88" />
+                <rect id="tv" class="cls-1" x="847.04" y="335.66" width="85.32" height="19.44"
+                    transform="translate(1235.08 -544.32) rotate(90)" />
+                <rect id="fire_exit" class="cls-1" x="871.7" y="173.3" width="203.76" height="119.88"
+                    transform="translate(1206.82 -740.34) rotate(90)" />
+                <rect id="living_hall" class="cls-1" x="1237.46" y="544.46" width="208.8" height="374.76"
+                    transform="translate(2073.7 -610.02) rotate(90)" />
+                <rect id="left" class="cls-1" x="1034.06" y="142.7" width="119.88" height="97.2"
+                    transform="translate(1285.3 -902.7) rotate(90)" />
+                <rect id="dining" class="cls-1" x="1316.75" y="288.41" width="109.62" height="103.68"
+                    transform="translate(1711.81 -1031.31) rotate(90)" />
+                <rect id="stor_2" class="cls-1" x="1425.78" y="126.54" width="96.75" height="116.64"
+                    transform="translate(1659.02 -1289.3) rotate(90)" />
+                <rect id="bed_room" class="cls-1" x="1533.07" y="146.7" width="215.91" height="195.48"
+                    transform="translate(1885.47 -1396.58) rotate(90)" />
+                <rect id="bed_3" class="cls-1" x="1613.53" y="168.84" width="120.87" height="129.6"
+                    transform="translate(1907.61 -1440.32) rotate(90)" />
+                <rect id="m_bed_room" class="cls-1" x="1745.8" y="253.6" width="223.52" height="205.2"
+                    transform="translate(2213.76 -1501.36) rotate(90)" />
+                <rect id="bed_room-2" class="cls-1" x="479.84" y="627.44" width="195.84" height="246.24" />
+                <rect id="a._tol_2" class="cls-1" x="367.52" y="479.12" width="126.72" height="138.24" />
+            </g>
+        </svg>
+    </div>
+
+
+    <script>
+
+        const ikr_svg = document.getElementById('ikr_svg');
+        const detail_img = document.getElementById('detail_img');
+
+
+
+        function getAllChildNodeIds(svgElement) {
+            const childNodeIds = [];
+
+            // Iterate through all child elements of the SVG
+            for (const childElement of svgElement.children) {
+                // Check if the child element has an ID attribute
+                if (childElement.id) {
+                    childNodeIds.push(childElement.id);
+                }
+
+                // Recursively process child elements
+                childNodeIds.push(...getAllChildNodeIds(childElement));
+            }
+
+            return childNodeIds;
+        }
+
+        console.log(getAllChildNodeIds(ikr_svg));
+
+        const floor_id = [
+  "bed_31",
+  "bed_2",
+  "flat_2",
+  "flat_2-2",
+  "sofa_3",
+  "stor_5_6",
+  "_6_wide_balcony",
+  "kitchen_dinnning",
+  "m.bed_room",
+  "a_tol",
+  "duct",
+  "_4_wide_balcony",
+  "sofa_2",
+  "sofa",
+  "tv",
+  "fire_exit",
+  "living_hall",
+  "left",
+  "dining",
+  "stor_2",
+  "bed_room",
+  "bed_3",
+  "m_bed_room",
+  "bed_room-2",
+  "a._tol_2"
+];
+
+
+
+
+
+const floorData = [
+    {
+        id: "bed_31",
+        name: "Bedroom",
+        description: "A modern apartment with essential amenities.",
+        rooms: 3,
+        image:'./assets/ploat 2 images/bed 2.webp',
+        amenities: ["Living Hall", "Kitchen", "Balcony"]
+    },
+    {
+        id: "bed_2",
+        name: "Bedroom 2",
+        description: "A secondary bedroom with storage space.",
+        rooms: 1,
+        image:'',
+        amenities: ["Bed", "Wardrobe", "Side Table"]
+    },
+    {
+        id: "flat_2",
+        name: "Flat 2",
+        description: "A well-designed flat with ample living space.",
+        rooms: 3,
+        image:'./assets/floor 2.jpg',
+        amenities: ["Living Hall", "Kitchen", "Balcony"]
+    },
+    {
+        id: "flat_2-2",
+        name: "Flat 2-2",
+        description: "An extension of Flat 2 with additional space.",
+        rooms: 2,
+        image:'',
+        amenities: ["Extra Bedroom", "Living Area"]
+    },
+    {
+        id: "sofa_3",
+        name: "Sofa Area 3",
+        description: "A comfortable seating area in the living hall.",
+        rooms: 0,
+        image:'./assets/ploat 2 images/sofa 3.webp',
+        amenities: ["Sofa Set", "Coffee Table"]
+    },
+    {
+        id: "stor_5_6",
+        name: "Storage 5-6",
+        description: "A dedicated storage space for household items.",
+        rooms: 0,
+        image:'./assets/ploat 2 images/store 1.jpg',
+        amenities: ["Shelves", "Storage Cabinets"]
+    },
+    {
+        id: "_6_wide_balcony",
+        name: "6' Wide Balcony",
+        description: "A spacious outdoor balcony with scenic views.",
+        rooms: 0,
+        image:'./assets/ploat 2 images/balcony.webp',
+        amenities: ["Outdoor Seating", "Railing"]
+    },
+    {
+        id: "kitchen_dinnning",
+        name: "Kitchen & Dining",
+        description: "A well-equipped kitchen with a dining area.",
+        rooms: 1,
+        image:'./assets/ploat 2 images/Kitchen_DinStaging.png',
+        amenities: ["Dining Table", "Cooking Space"]
+    },
+    {
+        id: "m.bed_room",
+        name: "Master Bedroom",
+        description: "A luxurious bedroom with an attached bathroom.",
+        rooms: 1,
+        image:'./assets/ploat 2 images/bed 2.webp',
+        amenities: ["Attached Bathroom", "Wardrobe"]
+    },
+    {
+        id: "a_tol",
+        name: "Attached Toilet",
+        description: "A private bathroom attached to the bedroom.",
+        rooms: 1,
+        image:'./assets/ploat 2 images/a toilet.jpeg',
+        amenities: ["Toilet", "Sink", "Shower"]
+    },
+    {
+        id: "duct",
+        name: "Duct Area",
+        description: "A space for air ventilation and utilities.",
+        rooms: 0,
+        image:'',
+        amenities: ["Airflow System"]
+    },
+    {
+        id: "_4_wide_balcony",
+        name: "4' Wide Balcony",
+        description: "A smaller balcony for relaxation.",
+        rooms: 0,
+        image:'./assets/ploat 2 images/balcony.webp',
+        amenities: ["Seating", "Railing"]
+    },
+    {
+        id: "sofa_2",
+        name: "Sofa Area 2",
+        description: "A secondary seating area in the apartment.",
+        rooms: 0,
+        image:'./assets/ploat 2 images/sofa 2.webp',
+        amenities: ["Sofa Set", "Center Table"]
+    },
+    {
+        id: "sofa",
+        name: "Sofa Area",
+        description: "A general seating area for relaxation.",
+        rooms: 0,
+        image:'./assets/ploat 2 images/sofa 4.webp',
+        amenities: ["Comfortable Seating"]
+    },
+    {
+        id: "tv",
+        name: "TV Area",
+        description: "An entertainment zone in the living room.",
+        rooms: 0,
+        image:'./assets/ploat 2 images/tv.webp',
+        amenities: ["TV", "Entertainment Unit"]
+    },
+    {
+        id: "fire_exit",
+        name: "Fire Exit",
+        description: "An emergency exit for safety purposes.",
+        rooms: 0,
+        image:'./assets/ploat 2 images/fire exite.png',
+        amenities: ["Exit Door", "Fire Safety"]
+    },
+    {
+        id: "living_hall",
+        name: "Living Hall",
+        description: "A spacious common area for socializing.",
+        rooms: 1,
+        image:'./assets/ploat 2 images/Cezanne-II-Living-hall-1-.jpg',
+        amenities: ["Sofa", "TV", "Coffee Table"]
+    },
+    {
+        id: "left",
+        name: "Left Side Area",
+        description: "A left-side section of the building.",
+        rooms: 0,
+        image:'',
+        amenities: ["Hallway Access"]
+    },
+    {
+        id: "dining",
+        name: "Dining Area",
+        description: "A place for meals and gatherings.",
+        rooms: 1,
+        image:'./assets/ploat 2 images/dining.webp',
+        amenities: ["Dining Table", "Chairs"]
+    },
+    {
+        id: "stor_2",
+        name: "Storage 2",
+        description: "A secondary storage area.",
+        rooms: 0,
+        image:'./assets/ploat 2 images/store 2.jpg',
+        amenities: ["Shelves", "Storage Space"]
+    },
+    {
+        id: "bed_room",
+        name: "Bedroom",
+        description: "A comfortable sleeping area.",
+        rooms: 1,
+        image:'./assets/ploat 2 images/bed 3.jpg',
+        amenities: ["Bed", "Wardrobe"]
+    },
+    {
+        id: "bed_3",
+        name: "Bedroom 3",
+        description: "A third bedroom in the apartment.",
+        rooms: 1,
+        image:'./assets/ploat 2 images/bed-4.avif',
+        amenities: ["Bed", "Side Table"]
+    },
+    {
+        id: "m_bed_room",
+        name: "Master Bedroom",
+        description: "A large bedroom with an ensuite bathroom.",
+        rooms: 1,
+        image:'./assets/ploat 2 images/105-Bed-Chironi.jpg',
+        amenities: ["Attached Bathroom", "Wardrobe"]
+    },
+    {
+        id: "bed_room-2",
+        name: "Bedroom 2",
+        description: "A secondary bedroom for guests or family.",
+        rooms: 1,
+        image:'./assets/ploat 2 images/bed 2.webp',
+        amenities: ["Bed", "Storage"]
+    },
+    {
+        id: "a._tol_2",
+        name: "Attached Toilet 2",
+        description: "An additional attached toilet.",
+        rooms: 1,
+        image:'./assets/ploat 2 images/a toilet.jpeg',
+        amenities: ["Toilet", "Sink", "Shower"]
+    }
+];
+
+
+        // loat id 
+
+
+        const ikr_rv_detail = document.getElementById("ikr_rv_detail");
+
+        const plotId = document.getElementById("plotId");
+        const map_img = document.getElementById("map_img");
+        const detail_des = document.getElementById("detail_des");
+
+        const ikr_map_tooltip = document.getElementById("ikr_map_tooltip");
+
+        // select all path using their id
+        floor_id.forEach((i) => {
+            const getPath = document.getElementById(`${i}`);
+
+            // add click event
+            // Common function to display lot details
+            function showfloorData(ev, mapContent, index) {
+
+
+                // change the fill color of the path on mouse move 
+
+                const ct = ev.target;
+
+                ct.style.opacity = '0.2';
+                //   if (index < 9) {
+                //     plotId.innerHTML = ` Lot 0${index + 1}`;
+                //   } else {
+                //   }
+                plotId.innerHTML = mapContent.name;
+
+                ikr_rv_detail.style.display = "block";
+                ikr_rv_detail.style.top = ev.offsetY + "px";
+                if(mapContent.image !== ''){
+                    map_img.src = mapContent.image;
+                    detail_img.style.display = 'block';
+                }else{
+                    detail_img.style.display = 'none';
+                }
+
+                detail_des.innerHTML = `
+    <ul>
+      <li>  <strong> </strong>  ${mapContent.description} </li>
+      <li>  <strong> Rooms</strong>  ${mapContent.rooms} </li>
+      <li>    ${mapContent.amenities}</li>
+    </ul>
+  `;
+
+                let screenWidth = window.innerWidth;
+                if (screenWidth < 350 && ev.offsetX < 150) {
+                    ikr_rv_detail.style.left = ev.offsetX + ikr_rv_detail.offsetWidth / 6 + "px";
+                } else if (screenWidth < 350 && ev.offsetX < 200) {
+                    ikr_rv_detail.style.left = ev.offsetX - ikr_rv_detail.offsetWidth + "px";
+                } else if (screenWidth < 500 && ev.offsetX > 120) {
+                    ikr_rv_detail.style.left = ev.offsetX - ikr_rv_detail.offsetWidth + "px";
+                } else if (screenWidth > 500) {
+                    ikr_rv_detail.style.left = ev.offsetX - ikr_rv_detail.offsetWidth + "px";
+                } else {
+                    ikr_rv_detail.style.left = ev.offsetX + "px";
+                }
+
+                ikr_btnTxt.style.display = mapContent.site_link ? "block" : "none";
+                if (mapContent.site_link) {
+                    ikr_btnTxt.href = mapContent.site_link;
+                }
+            }
+
+            // Click Event
+            getPath.addEventListener("click", (ev) => {
+                let ct = ev.target;
+                floorData.forEach((mapContent, index) => {
+                    if (mapContent.id === ct.parentNode.id || mapContent.id === ct.id) {
+                        showfloorData(ev, mapContent, index);
+                    }
+                });
+            });
+
+            // Mousemove Event for Hover Effect
+            getPath.addEventListener("mousemove", (ev) => {
+                let currentTarget = ev.target;
+
+
+
+
+                currentTarget.style.cursor = "pointer";
+                currentTarget.classList.add("hovColor");
+
+                floorData.forEach((mapContent, index) => {
+                    if (mapContent.id === currentTarget.parentNode.id || mapContent.id === currentTarget.id) {
+
+                        console.log(mapContent.id)
+
+                        // Show lot details on hover as well
+                        showfloorData(ev, mapContent, index);
+                    }
+                });
+            });
+
+            // Mouseout Event
+            getPath.addEventListener("mouseout", (ev) => {
+                ev.target.classList.remove("hovColor");
+
+                ev.target.style.opacity = '0';
+                ikr_rv_detail.style.display = "none"; // Hide details on mouse out
+            });
+
+        });
+        window.addEventListener("click", (dh) => {
+            const clickedId = dh.target.id || dh.target.parentNode.id;
+
+            let foundMatch = false;
+            for (let i = 0; i < mapId.length; i++) {
+                if (mapId[i] === clickedId) {
+                    foundMatch = true;
+                    break;
+                }
+            }
+
+            if (foundMatch) {
+                // Show the ikr_rv_detail when the ID matches
+                ikr_rv_detail.style.display = "block";
+            } else {
+                // Hide the ikr_rv_detail when the ID does not match
+                ikr_rv_detail.style.display = "none";
+            }
+        });
+
+        window.addEventListener("load", (ev) => { });
+
+    </script>
+</body>
+
+</html>

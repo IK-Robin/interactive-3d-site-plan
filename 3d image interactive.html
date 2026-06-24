@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SVG Glow Effect</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #111;
+            position: relative;
+        }
+        svg {
+            width: 80%;
+            height: auto;
+        }
+        .cls-1 {
+            fill: #4000ef;
+        }
+        .cls-2 {
+            fill: #4000ef;;
+            stroke: #4000ef;
+            stroke-width: 1;
+            stroke-miterlimit: 10;
+            opacity: 0.5;
+            animation: pulse 1.5s infinite ease-in-out;
+        }
+        @keyframes pulse {
+            0% { stroke-width: 2; opacity: 0.5; }
+            50% { stroke-width: 4; opacity: 1; }
+            100% { stroke-width: 2; opacity: 0.5; }
+        }
+        .tooltip {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 5px 10px;
+            border-radius: 5px;
+            display: none;
+            pointer-events: none;
+            font-size: 14px;
+            color: #000;
+            text-transform: capitalize;
+        }
+    </style>
+</head>
+<body>
+    <div class="tooltip" id="tooltip"></div>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+        <g id="Layer_1">
+            <image width="1024" height="1024" xlink:href="./assets/89c5ce6fe93b11b8bda9e31ae72349ca.jpg"/>
+        </g>
+        <g id="Layer_2">
+            <circle class="cls-2" cx="98.7" cy="580.44" r="20" data-info="T Table"/>
+            <circle class="cls-2" cx="185.1" cy="449.4" r="20" data-info="dining table"/>
+            <circle class="cls-2" cx="380.94" cy="250.68" r="20" data-info="Master Bed"/>
+            <circle class="cls-2" cx="602.7" cy="172.92" r="20" data-info="Point D"/>
+            <circle class="cls-2" cx="893.58" cy="314.04" r="20" data-info="Point E"/>
+            <circle class="cls-2" cx="853.26" cy="580.44" r="20" data-info="Point F"/>
+            <circle class="cls-2" cx="632.94" cy="773.4" r="20" data-info="High Quality Modern Sofa"/>
+            <circle class="cls-2" cx="521.18" cy="635.16" r="20" data-info="Master Bed"/>
+        </g>
+    </svg>
+    <script>
+        const tooltip = document.getElementById("tooltip");
+        document.querySelectorAll(".cls-2").forEach(circle => {
+            circle.addEventListener("mousemove", (e) => {
+                tooltip.style.display = "block";
+                tooltip.style.left = `${e.pageX + 10}px`;
+                tooltip.style.top = `${e.pageY + 10}px`;
+                tooltip.textContent = circle.getAttribute("data-info");
+            });
+            circle.addEventListener("mouseleave", () => {
+                tooltip.style.display = "none";
+            });
+        });
+    </script>
+</body>
+</html>

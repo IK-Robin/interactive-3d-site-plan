@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive floor plan</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="container">
+
+        <div class="ikr_rv_detail" id="ikr_rv_detail">
+            <div style="position: relative"> 
+              <div id="detail_img" class="ikr_detail_img">
+                <img src="" alt="" id="map_img" />
+              </div>
+              <div class="map_details">
+                <p id="plotId" class="map_title"></p>
+    
+                <div id="detail_des" class="detail_des"></div>
+    
+                <a
+                  id="ikr_btnTxt"
+                  class="ikr_map_tooltip_button"
+                  target="_blank"
+                  href=""
+                >
+                  Details</a
+                >
+              </div>
+            </div>
+          </div>
+          <div class="ikr_map_tooltip" id="ikr_map_tooltip"></div>
+      <?xml version="1.0" encoding="UTF-8"?><svg id="ikr_svg" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1024 768"><defs><style>.cls-1{fill:#f4ee37;}.cls-1,.cls-2,.cls-3,.cls-4{opacity:0;}.cls-5{isolation:isolate;}.cls-2{fill:#96be25;}.cls-3{fill:red;}.cls-4{fill:#00f2ff;}</style></defs><image class="cls-5" width="1024" height="768" xlink:href="building 11.png"/><polygon id="ground_floor" class="cls-3" points="59.31 551.91 434.31 474.91 577.31 504.91 985.31 582.91 985.31 619.91 439.31 653.91 441.31 683.91 60.31 650.91 59.31 551.91"/><polygon id="first_floor" class="cls-4" points="222.31 499.92 653.31 412.92 735.31 435.92 734.31 450.92 985.31 539.92 986.31 567.92 655.31 515.92 440.31 471.92 222.31 511.92 222.31 499.92"/><polygon id="second_floor" class="cls-2" points="220.31 457.92 651.31 320.92 770.31 361.92 769.31 403.92 984.31 508.92 983.31 531.92 733.31 448.92 733.31 431.92 651.31 409.92 215.31 499.92 220.31 457.92"/><polygon id="third_floor" class="cls-4" points="223.31 406.92 651.31 228.92 770.31 295.92 768.31 357.92 772.31 350.92 984.31 483.92 986.31 500.92 770.31 403.92 771.31 362.92 649.31 318.92 218.31 447.92 223.31 406.92"/><polygon id="fift_floor" class="cls-1" points="214.31 329.92 262.31 302.92 264.31 303.92 318.31 277.92 331.31 280.92 330.31 287.92 389.31 255.92 388.31 239.92 472.31 192.92 474.31 205.92 650.31 55.92 742.31 128.92 708.31 156.92 774.31 213.92 768.31 286.92 780.31 289.92 787.31 284.92 827.31 316.92 824.31 329.92 835.31 342.92 834.31 336.92 847.31 334.92 865.31 357.92 870.31 370.92 870.31 378.92 879.31 378.92 885.31 372.92 903.31 393.92 904.31 406.92 912.31 402.92 930.31 416.92 931.31 429.92 941.31 422.92 970.31 421.92 984.31 443.92 984.31 466.92 983.31 480.92 773.31 341.92 772.31 295.92 760.31 283.92 649.31 224.92 210.31 402.92 214.31 329.92"/><circle cx="655.31" cy="581.41" r="2"/><circle cx="654.3" cy="463.42" r="2"/><circle cx="654.81" cy="367.42" r="2"/><circle cx="654.31" cy="273.92" r="2"/><circle cx="652.3" cy="173.4" r="2"/></svg>
+    </div>
+
+
+    <script>
+
+        const ikr_svg  = document.getElementById('ikr_svg');
+
+        function getAllChildNodeIds(svgElement) {
+    const childNodeIds = [];
+  
+    // Iterate through all child elements of the SVG
+    for (const childElement of svgElement.children) {
+      // Check if the child element has an ID attribute
+      if (childElement.id) {
+        childNodeIds.push(childElement.id);
+      }
+  
+      // Recursively process child elements
+      childNodeIds.push(...getAllChildNodeIds(childElement));
+    }
+  
+    return childNodeIds;
+  }
+  
+  console.log(getAllChildNodeIds(ikr_svg));
+
+  const floor_id = [
+  "ground_floor",
+  "first_floor",
+  "second_floor",
+  "third_floor",
+  "fift_floor"
+]
+
+const floorData = [
+  {
+    id: "ground_floor",
+    name: "Ground Floor",
+    description: "Reception, Parking, and Lounge Area",
+    rooms: 10,
+    amenities: ["Lobby", "Restrooms", "Security Desk"],
+    link:'./floor_3.html',
+  },
+  {
+    id: "first_floor",
+    name: "First Floor",
+    description: "Office Spaces and Meeting Rooms",
+    rooms: 15,
+    amenities: ["Conference Hall", "Pantry", "Restrooms"],
+    link:'./floor_2.html',
+  },
+  {
+    id: "second_floor",
+    name: "Second Floor",
+    description: "Residential Apartments",
+    rooms: 20,
+    amenities: ["Gym", "Laundry", "Balcony Access"],
+    link:'#',
+  },
+  {
+    id: "third_floor",
+    name: "Third Floor",
+    description: "Luxury Suites and VIP Lounge",
+    rooms: 8,
+    amenities: ["Private Lounge", "Spa", "Terrace Garden"],
+    link:'#',
+  },
+  {
+    id: "fift_floor",
+    name: "Fifth Floor",
+    description: "Rooftop Restaurant and Pool",
+    rooms: 5,
+    amenities: ["Swimming Pool", "Sky Bar", "Dining Area"],
+    link:'#',
+  }
+];
+
+
+
+// loat id 
+
+
+const ikr_rv_detail = document.getElementById("ikr_rv_detail");
+
+const plotId = document.getElementById("plotId");
+const map_img = document.getElementById("map_img");
+const detail_des = document.getElementById("detail_des");
+
+const ikr_map_tooltip = document.getElementById("ikr_map_tooltip");
+
+// select all path using their id
+floor_id.forEach((i) => {
+  const getPath = document.getElementById(`${i}`);
+
+  // add click event
+// Common function to display lot details
+function showfloorData(ev, mapContent, index) {
+
+
+    // change the fill color of the path on mouse move 
+
+    const ct = ev.target;
+
+  ct.style.opacity = '0.8';
+//   if (index < 9) {
+//     plotId.innerHTML = ` Lot 0${index + 1}`;
+//   } else {
+    //   }
+        plotId.innerHTML = mapContent.name;
+
+  ikr_rv_detail.style.display = "block";
+  ikr_rv_detail.style.top = ev.offsetY + "px";
+
+  detail_des.innerHTML = `
+    <ul>
+      <li>  <strong> </strong>  ${mapContent.description} </li>
+      <li>  <strong> Rooms</strong>  ${mapContent.rooms} </li>
+      <li>    ${mapContent.amenities}</li>
+    </ul>
+  `;
+
+  let screenWidth = window.innerWidth;
+  if (screenWidth < 350 && ev.offsetX < 150) {
+    ikr_rv_detail.style.left = ev.offsetX + ikr_rv_detail.offsetWidth / 6 + "px";
+  } else if (screenWidth < 350 && ev.offsetX < 200) {
+    ikr_rv_detail.style.left = ev.offsetX - ikr_rv_detail.offsetWidth + "px";
+  } else if (screenWidth < 500 && ev.offsetX > 120) {
+    ikr_rv_detail.style.left = ev.offsetX - ikr_rv_detail.offsetWidth + "px";
+  } else if (screenWidth > 500) {
+    ikr_rv_detail.style.left = ev.offsetX - ikr_rv_detail.offsetWidth + "px";
+  } else {
+    ikr_rv_detail.style.left = ev.offsetX + "px";
+  }
+
+  ikr_btnTxt.style.display = mapContent.site_link ? "block" : "none";
+  if (mapContent.site_link) {
+    ikr_btnTxt.href = mapContent.site_link;
+  }
+}
+
+// Click Event
+getPath.addEventListener("click", (ev) => {
+  let ct = ev.target;
+  floorData.forEach((mapContent, index) => {
+    if (mapContent.id === ct.parentNode.id || mapContent.id === ct.id) {
+      showfloorData(ev, mapContent, index);
+      // the link open a new tab
+
+        window.open(mapContent.link, '_blank');
+      
+
+
+    }
+  });
+});
+
+// Mousemove Event for Hover Effect
+getPath.addEventListener("mousemove", (ev) => {
+  let currentTarget = ev.target;
+
+  
+
+
+  currentTarget.style.cursor = "pointer";
+  currentTarget.classList.add("hovColor");
+
+  floorData.forEach((mapContent, index) => {
+    if (mapContent.id === currentTarget.parentNode.id || mapContent.id === currentTarget.id) {
+     
+      console.log(mapContent.id)
+
+      // Show lot details on hover as well
+      showfloorData(ev, mapContent, index);
+    }
+  });
+});
+
+// Mouseout Event
+getPath.addEventListener("mouseout", (ev) => {
+  ev.target.classList.remove("hovColor");
+
+  ev.target.style.opacity = '0';
+  ikr_rv_detail.style.display = "none"; // Hide details on mouse out
+});
+
+});
+window.addEventListener("click", (dh) => {
+  const clickedId = dh.target.id || dh.target.parentNode.id;
+
+  let foundMatch = false;
+  for (let i = 0; i < mapId.length; i++) {
+    if (mapId[i] === clickedId) {
+      foundMatch = true;
+      break;
+    }
+  }
+
+  if (foundMatch) {
+    // Show the ikr_rv_detail when the ID matches
+    ikr_rv_detail.style.display = "block";
+  } else {
+    // Hide the ikr_rv_detail when the ID does not match
+    ikr_rv_detail.style.display = "none";
+  }
+});
+
+window.addEventListener("load", (ev) => {});
+
+    </script>
+</body>
+</html>

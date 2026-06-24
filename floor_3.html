@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive floor plan</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <div class="container" >
+
+        <div class="ikr_rv_detail" id="ikr_rv_detail">
+            <div style="position: relative">
+                <div id="detail_img" class="ikr_detail_img">
+                    <img src="" alt="" id="map_img" />
+                </div>
+                <div class="map_details">
+                    <p id="plotId" class="map_title"></p>
+
+                    <div id="detail_des" class="detail_des"></div>
+
+                    <a id="ikr_btnTxt" class="ikr_map_tooltip_button" target="_blank" href="">
+                        Details</a>
+                </div>
+            </div>
+        </div>
+        <div class="ikr_map_tooltip" id="ikr_map_tooltip"></div>
+        <?xml version="1.0" encoding="UTF-8"?><svg id="ikr_svg" xmlns="http://www.w3.org/2000/svg"
+            xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1162 580">
+            <defs>
+                <style>
+                    .cls-1 {
+                        fill: #f3ffba;
+                        opacity: 0;
+                        stroke: #000;
+                        stroke-miterlimit: 10;
+                    }
+                </style>
+            </defs>
+            <g id="Layer_1">
+                <image width="1162" height="580" xlink:href="./assets/floor plan 1.png" />
+            </g>
+            <g id="Layer_2">
+                <rect id="balcony" class="cls-1" x="34.92" y="273.84" width="72.48" height="152.16" />
+                <rect id="bathroom" class="cls-1" x="151.56" y="270.96" width="117.84" height="165.36" />
+                <polygon id="entranceporch" class="cls-1"
+                    points="628.52 408.24 628.52 534.24 488.52 534.24 488.52 449.52 522.84 449.52 522.48 408.24 532.36 408.24 532.36 397.2 619.56 397.2 619.56 408.24 628.52 408.24" />
+                <rect id="bathroom-2" class="cls-1" x="593.4" y="47.4" width="96.24" height="142.92" />
+                <rect id="deck" class="cls-1" x="967.32" y="35.88" width="138" height="498.36" />
+                <polygon id="master_beedroom" class="cls-1"
+                    points="261 46.8 261 64.74 231.72 64.74 231.72 165.36 119.88 165.36 119.88 64.74 89.64 64.74 89.64 46.8 119.88 46.8 119.88 35.88 231.72 35.88 231.72 46.8 261 46.8" />
+                <polygon id="bedroom2" class="cls-1"
+                    points="921.48 46.8 921.48 64.74 896.42 64.74 896.42 165.36 800.72 165.36 800.72 64.74 774.84 64.74 774.84 46.8 800.72 46.8 800.72 35.88 896.42 35.88 896.42 46.8 921.48 46.8" />
+            </g>
+        </svg>
+
+
+    </div>
+
+
+    <script>
+
+        const ikr_svg = document.getElementById('ikr_svg');
+        const detail_img = document.getElementById('detail_img');
+
+
+
+        function getAllChildNodeIds(svgElement) {
+            const childNodeIds = [];
+
+            // Iterate through all child elements of the SVG
+            for (const childElement of svgElement.children) {
+                // Check if the child element has an ID attribute
+                if (childElement.id) {
+                    childNodeIds.push(childElement.id);
+                }
+
+                // Recursively process child elements
+                childNodeIds.push(...getAllChildNodeIds(childElement));
+            }
+
+            return childNodeIds;
+        }
+
+        console.log(getAllChildNodeIds(ikr_svg));
+
+        const floor_id = [
+ 
+  "balcony",
+  "bathroom",
+  "entranceporch",
+  "bathroom-2",
+  "deck",
+  "master_beedroom",
+  "bedroom2"
+]
+
+const floorData  = [
+    {
+        id: "balcony",
+        name: "Balcony",
+        description: "An open space with outdoor seating and fresh air.",
+        rooms: 0,
+        image:'./assets/ploat 2 images/balcony.webp',
+        amenities: ["Seating Area", "Railing", "Scenic View"],
+        area: "12 sqm"
+    },
+    {
+        id: "bathroom",
+        name: "Bathroom",
+        description: "A fully equipped bathroom with modern fittings.",
+        rooms: 1,
+        image:'./assets/ploat 2 images/a toilet.jpeg',
+        amenities: ["Shower", "Toilet", "Sink"],
+        area: "6 sqm"
+    },
+    {
+        id: "entranceporch",
+        name: "Entrance Porch",
+        description: "A welcoming entrance space for the apartment.",
+        rooms: 0,
+        image:'./assets/ploat 2 images/get.jpg',
+        amenities: ["Main Door", "Decorative Plants"],
+        area: "8 sqm"
+    },
+    {
+        id: "bathroom-2",
+        name: "Bathroom 2",
+        description: "An additional bathroom with essential facilities.",
+        rooms: 1,
+        image:'./assets/ploat 2 images/a toilet.jpeg',
+        amenities: ["Shower", "Toilet", "Sink"],
+        area: "5 sqm"
+    },
+    {
+        id: "deck",
+        name: "Deck",
+        description: "A wooden outdoor space for relaxation and gatherings.",
+        rooms: 0,
+        image:'./assets/ploat 2 images/New-deck-off-back-of-house.png',
+        amenities: ["Lounge Chairs", "Table"],
+        area: "15 sqm"
+    },
+    {
+        id: "master_beedroom",
+        name: "Master Bedroom",
+        description: "A spacious bedroom with an ensuite bathroom.",
+        rooms: 1,
+        image:'./assets/ploat 2 images/bed 2.webp',
+        amenities: ["King Bed", "Wardrobe", "Attached Bathroom"],
+        area: "20 sqm"
+    },
+    {
+        id: "bedroom2",
+        name: "Bedroom 2",
+        description: "A cozy secondary bedroom with ample storage.",
+        rooms: 1,
+        image:'./assets/ploat 2 images/bed 3.jpg',
+        amenities: ["Bed", "Side Table", "Wardrobe"],
+        area: "14 sqm"
+    }
+];
+
+        // loat id 
+
+
+        const ikr_rv_detail = document.getElementById("ikr_rv_detail");
+
+        const plotId = document.getElementById("plotId");
+        const map_img = document.getElementById("map_img");
+        const detail_des = document.getElementById("detail_des");
+
+        const ikr_map_tooltip = document.getElementById("ikr_map_tooltip");
+
+        // select all path using their id
+        floor_id.forEach((i) => {
+            const getPath = document.getElementById(`${i}`);
+
+            // add click event
+            // Common function to display lot details
+            function showfloorData(ev, mapContent, index) {
+
+
+                // change the fill color of the path on mouse move 
+
+                const ct = ev.target;
+
+                ct.style.opacity = '0.2';
+                //   if (index < 9) {
+                //     plotId.innerHTML = ` Lot 0${index + 1}`;
+                //   } else {
+                //   }
+                plotId.innerHTML = mapContent.name;
+
+                ikr_rv_detail.style.display = "block";
+                ikr_rv_detail.style.top = ev.offsetY + "px";
+                if (mapContent.image !== '') {
+                    map_img.src = mapContent.image;
+                    detail_img.style.display = 'block';
+                } else {
+                    detail_img.style.display = 'none';
+                }
+
+                detail_des.innerHTML = `
+    <ul>
+      <li>  <strong> </strong>  ${mapContent.description} </li>
+      <li>  <strong>Area: </strong>  ${mapContent.area} </li>
+      <li>  <strong> Rooms</strong>  ${mapContent.rooms} </li>
+      <li>    ${mapContent.amenities}</li>
+    </ul>
+  `;
+
+                let screenWidth = window.innerWidth;
+                if (screenWidth < 350 && ev.offsetX < 150) {
+                    ikr_rv_detail.style.left = ev.offsetX + ikr_rv_detail.offsetWidth / 6 + "px";
+                } else if (screenWidth < 350 && ev.offsetX < 200) {
+                    ikr_rv_detail.style.left = ev.offsetX - ikr_rv_detail.offsetWidth + "px";
+                } else if (screenWidth < 500 && ev.offsetX > 120) {
+                    ikr_rv_detail.style.left = ev.offsetX - ikr_rv_detail.offsetWidth + "px";
+                } else if (screenWidth > 500) {
+                    ikr_rv_detail.style.left = ev.offsetX - ikr_rv_detail.offsetWidth + "px";
+                } else {
+                    ikr_rv_detail.style.left = ev.offsetX + "px";
+                }
+
+                ikr_btnTxt.style.display = mapContent.site_link ? "block" : "none";
+                if (mapContent.site_link) {
+                    ikr_btnTxt.href = mapContent.site_link;
+                }
+            }
+
+            // Click Event
+            getPath.addEventListener("click", (ev) => {
+                let ct = ev.target;
+                floorData.forEach((mapContent, index) => {
+                    if (mapContent.id === ct.parentNode.id || mapContent.id === ct.id) {
+                        showfloorData(ev, mapContent, index);
+                    }
+                });
+            });
+
+            // Mousemove Event for Hover Effect
+            getPath.addEventListener("mousemove", (ev) => {
+                let currentTarget = ev.target;
+
+
+
+
+                currentTarget.style.cursor = "pointer";
+                currentTarget.classList.add("hovColor");
+
+                floorData.forEach((mapContent, index) => {
+                    if (mapContent.id === currentTarget.parentNode.id || mapContent.id === currentTarget.id) {
+
+                        console.log(mapContent.id)
+
+                        // Show lot details on hover as well
+                        showfloorData(ev, mapContent, index);
+                    }
+                });
+            });
+
+            // Mouseout Event
+            getPath.addEventListener("mouseout", (ev) => {
+                ev.target.classList.remove("hovColor");
+
+                ev.target.style.opacity = '0';
+                ikr_rv_detail.style.display = "none"; // Hide details on mouse out
+            });
+
+        });
+        window.addEventListener("click", (dh) => {
+            const clickedId = dh.target.id || dh.target.parentNode.id;
+
+            let foundMatch = false;
+            for (let i = 0; i < mapId.length; i++) {
+                if (mapId[i] === clickedId) {
+                    foundMatch = true;
+                    break;
+                }
+            }
+
+            if (foundMatch) {
+                // Show the ikr_rv_detail when the ID matches
+                ikr_rv_detail.style.display = "block";
+            } else {
+                // Hide the ikr_rv_detail when the ID does not match
+                ikr_rv_detail.style.display = "none";
+            }
+        });
+
+        window.addEventListener("load", (ev) => { });
+
+    </script>
+</body>
+
+</html>
