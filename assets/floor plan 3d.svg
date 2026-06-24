@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+    xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1024 1024">
+    <defs>
+        <style>.cls-1{fill:#4000ef;}</style>
+    </defs>
+    <g id="Layer_1">
+        <image width="1024" height="1024" xlink:href="89c5ce6fe93b11b8bda9e31ae72349ca.jpg"/>
+    </g>
+    <g id="Layer_2">
+        <circle class="cls-1" cx="98.7" cy="580.44" r="9.18"/>
+        <circle class="cls-1" cx="185.1" cy="449.4" r="9.18"/>
+        <circle class="cls-1" cx="380.94" cy="250.68" r="9.18"/>
+        <circle class="cls-1" cx="602.7" cy="172.92" r="9.18"/>
+        <circle class="cls-1" cx="893.58" cy="314.04" r="9.18"/>
+        <circle class="cls-1" cx="853.26" cy="580.44" r="9.18"/>
+        <circle class="cls-1" cx="632.94" cy="773.4" r="9.18"/>
+        <circle class="cls-1" cx="521.18" cy="635.16" r="9.18"/>
+    </g>
+</svg>
